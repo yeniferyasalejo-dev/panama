@@ -266,6 +266,49 @@
   .tier-panel li::before{ content:'✓'; position:absolute; left:0; color:var(--amber-deep); font-weight:700; }
   .tier-panel .col-balboa li::before{ color:var(--teal); }
 
+  /* ============= APLICACIÓN COLÓN (split panel) ============= */
+  .aplicacion-split{ display:grid; grid-template-columns:1fr 1fr; gap:0; border-radius:18px; overflow:hidden; margin-bottom:48px; }
+  .aplicacion-split .panel{ padding:40px 34px; }
+  .aplicacion-split .panel-left{ background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-right:none; border-radius:18px 0 0 18px; }
+  .aplicacion-split .panel-right{ background:linear-gradient(160deg,var(--amber-deep),var(--amber)); border-radius:0 18px 18px 0; color:#fff; }
+  .aplicacion-split .panel-title{ font-family:'Barlow Condensed'; font-weight:800; font-size:22px; letter-spacing:0.04em; margin-bottom:22px; text-transform:uppercase; }
+  .aplicacion-split .panel-left .panel-title{ color:#fff; }
+  .aplicacion-split .panel-right .panel-title{ color:rgba(255,255,255,0.95); }
+  .aplicacion-split .panel-item{ display:flex; gap:14px; align-items:flex-start; padding:12px 0; border-top:1px solid rgba(255,255,255,0.12); }
+  .aplicacion-split .panel-item:first-of-type{ border-top:none; }
+  .aplicacion-split .panel-item .item-num{ font-family:'Space Mono'; font-weight:700; font-size:13px; color:var(--amber-light); min-width:22px; padding-top:2px; }
+  .aplicacion-split .panel-right .panel-item .item-num{ color:rgba(255,255,255,0.7); }
+  .aplicacion-split .panel-item h4{ font-family:'Inter',sans-serif; font-size:15px; font-weight:700; margin-bottom:4px; color:#fff; text-transform:none; letter-spacing:0; }
+  .aplicacion-split .panel-item p{ font-size:13px; color:rgba(255,255,255,0.7); margin:0; line-height:1.45; }
+  .aplicacion-split .panel-right .panel-item p{ color:rgba(255,255,255,0.85); }
+  .kpi-bar{ display:flex; flex-wrap:wrap; gap:24px; justify-content:center; margin-top:8px; padding:24px; border:1px solid rgba(255,255,255,0.12); border-radius:14px; background:rgba(255,255,255,0.04); }
+  .kpi-bar .kpi{ text-align:center; min-width:140px; }
+  .kpi-bar .kpi b{ display:block; font-family:'Barlow Condensed'; font-size:32px; font-weight:800; color:var(--amber-light); }
+  .kpi-bar .kpi span{ font-size:12px; color:rgba(255,255,255,0.6); }
+
+  /* ============= LEGADO / ECOSISTEMA / ALIADOS (3-card sections) ============= */
+  .wcard3{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-bottom:48px; }
+  .wcard{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:30px 26px; box-shadow:var(--shadow); }
+  .wcard .wcard-label{ font-family:'Space Mono'; font-size:11px; letter-spacing:0.1em; color:var(--amber-deep); margin-bottom:12px; display:block; text-transform:uppercase; }
+  .wcard h3{ font-family:'Inter',sans-serif; font-size:20px; font-weight:700; margin-bottom:10px; text-transform:none; letter-spacing:0; color:var(--ink); }
+  .wcard p{ font-size:14px; line-height:1.55; color:var(--ink-soft); margin:0; }
+  .wcard .wcard-since{ font-family:'Space Mono'; font-size:11px; color:var(--ink-soft); margin-top:12px; display:block; letter-spacing:0.04em; }
+  .callout-bar{ background:var(--navy-3); border-radius:14px; padding:24px 30px; display:flex; align-items:center; gap:18px; }
+  .callout-bar .callout-label{ font-family:'Space Mono'; font-size:11px; letter-spacing:0.1em; color:var(--amber-light); text-transform:uppercase; min-width:120px; font-weight:700; }
+  .callout-bar .callout-text{ font-size:15px; color:rgba(255,255,255,0.85); line-height:1.5; }
+  .light .callout-bar{ background:var(--navy); }
+
+  /* ============= HISTORIA COMERCIAL (timeline) ============= */
+  .htimeline{ position:relative; padding-left:40px; margin-top:32px; }
+  .htimeline::before{ content:''; position:absolute; left:14px; top:0; bottom:0; width:2px; background:rgba(255,255,255,0.15); }
+  .htimeline .hentry{ position:relative; margin-bottom:32px; }
+  .htimeline .hentry:last-child{ margin-bottom:0; }
+  .htimeline .hdot{ position:absolute; left:-40px; top:4px; width:28px; height:28px; border-radius:50%; background:var(--navy-3); border:2px solid var(--amber-light); display:flex; align-items:center; justify-content:center; z-index:1; }
+  .htimeline .hdot span{ font-family:'Space Mono'; font-size:9px; font-weight:700; color:var(--amber-light); }
+  .htimeline .hyear{ font-family:'Barlow Condensed'; font-size:22px; font-weight:800; color:var(--amber-light); margin-bottom:6px; }
+  .htimeline .htext{ font-size:14px; color:rgba(255,255,255,0.75); line-height:1.5; }
+  .htimeline .htext b{ color:#fff; }
+
   /* ============= CIERRE + CTA ============= */
   #cierre{ min-height:100svh; display:flex; align-items:center; background:var(--navy); position:relative; overflow:hidden; padding:120px 0; }
   #cierre .bg{ position:absolute; inset:0; background-size:cover; background-position:center 30%; opacity:0.4; }
@@ -324,6 +367,12 @@
     .triad{ flex-direction:column; }
     .triad .connector{ transform:rotate(90deg); }
     .tier-panel.active{ grid-template-columns:1fr; }
+    .aplicacion-split{ grid-template-columns:1fr; }
+    .aplicacion-split .panel-left{ border-right:1px solid rgba(255,255,255,0.12); border-radius:18px 18px 0 0; }
+    .aplicacion-split .panel-right{ border-radius:0 0 18px 18px; }
+    .wcard3{ grid-template-columns:1fr; }
+    .callout-bar{ flex-direction:column; text-align:center; }
+    .htimeline{ padding-left:36px; }
     #hero{ padding:118px 0 56px; min-height:100svh; }
     .section-pad{ padding:88px 0; }
   }
@@ -620,6 +669,180 @@
           <div class="col-balboa"><h4>Balboa celebra</h4><ul><li>Presencia de marca en el matchday</li><li>Mención en el calendario editorial</li></ul></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- APLICACIÓN A COLÓN (Slide 13) -->
+<section id="aplicacion" class="dark section-pad">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Aplicación a Colón</div>
+      <h2>Del modelo probado a la versión Balboa.</h2>
+      <p>Todo lo que funciona en otras plazas, adaptado al ADN colonense.</p>
+    </div>
+    <div class="aplicacion-split reveal">
+      <div class="panel panel-left">
+        <div class="panel-title">Modelo probado</div>
+        <div class="panel-item"><span class="item-num">01</span><div><h4>Experiencia</h4><p>Fan Fest, activaciones de marca y hospitality probados en +150 partidos.</p></div></div>
+        <div class="panel-item"><span class="item-num">02</span><div><h4>Comunidad</h4><p>Programas de fútbol base, clínicas y torneos barriales que generan lealtad real.</p></div></div>
+        <div class="panel-item"><span class="item-num">03</span><div><h4>Nuevos mercados</h4><p>Contenido y turismo deportivo como fuentes de ingreso complementario.</p></div></div>
+        <div class="panel-item"><span class="item-num">04</span><div><h4>Medición</h4><p>KPIs claros: asistencia, alcance, conversiones y retorno por activación.</p></div></div>
+      </div>
+      <div class="panel panel-right">
+        <div class="panel-title">La versión Balboa</div>
+        <div class="panel-item"><span class="item-num">01</span><div><h4>Destination Games</h4><p>Convertir cada partido en Colón en un evento turístico regional.</p></div></div>
+        <div class="panel-item"><span class="item-num">02</span><div><h4>Balboa Matchday Experience</h4><p>Fan Fest con gastronomía, música y cultura caribeña antes del pitazo.</p></div></div>
+        <div class="panel-item"><span class="item-num">03</span><div><h4>Turismo + Contenido</h4><p>Rutas Canal–Ciudad–Estadio que extienden la experiencia más allá del partido.</p></div></div>
+        <div class="panel-item"><span class="item-num">04</span><div><h4>Impacto Local</h4><p>Desarrollo de cantera, canchas comunitarias y programas sociales medibles.</p></div></div>
+      </div>
+    </div>
+    <div class="kpi-bar reveal">
+      <div class="kpi"><b>12</b><span>Destination Games / año</span></div>
+      <div class="kpi"><b>+40%</b><span>Meta de asistencia</span></div>
+      <div class="kpi"><b>365</b><span>Días de activación</span></div>
+      <div class="kpi"><b>3x</b><span>Retorno proyectado</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LEGADO Y ALCANCE (Slide 14) -->
+<section id="legado" class="light section-pad">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Legado y alcance</div>
+      <h2>Una historia que respalda la alianza.</h2>
+      <p>C.D. Árabe Unido no es solo un club — es un pilar de la identidad colonense.</p>
+    </div>
+    <div class="wcard3 reveal-stagger">
+      <div class="wcard reveal" style="--i:0">
+        <span class="wcard-label">Historia</span>
+        <h3>Desde 1994</h3>
+        <p>Más de tres décadas construyendo comunidad, identidad y pasión futbolística en la Costa Atlántica.</p>
+      </div>
+      <div class="wcard reveal" style="--i:1">
+        <span class="wcard-label">Credenciales</span>
+        <h3>15 títulos</h3>
+        <p>Palmarés que avala la competitividad del club a nivel nacional e internacional.</p>
+      </div>
+      <div class="wcard reveal" style="--i:2">
+        <span class="wcard-label">Exposición regional</span>
+        <h3>Huella en CONCACAF</h3>
+        <p>Participaciones internacionales que amplifican la marca Colón más allá de las fronteras panameñas.</p>
+      </div>
+    </div>
+    <div class="callout-bar reveal">
+      <span class="callout-label">Oportunidad Balboa</span>
+      <span class="callout-text">Asociarse a este legado es conectar con una audiencia leal, apasionada y en crecimiento constante.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSISTEMA DE MARCA (Slide 15) -->
+<section id="ecosistema" class="dark section-pad">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Ecosistema de marca</div>
+      <h2>Sponsors que se convierten en aliados.</h2>
+      <p>Un modelo de patrocinio donde todos los actores ganan, crecen y se retroalimentan.</p>
+    </div>
+    <div class="wcard3 reveal-stagger">
+      <div class="wcard reveal" style="--i:0;background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);">
+        <span class="wcard-label" style="color:var(--amber-light);">Lealtad</span>
+        <h3 style="color:#fff;">Sponsors fieles</h3>
+        <p style="color:rgba(255,255,255,0.72);">Marcas que renuevan temporada tras temporada porque ven resultados reales en su inversión.</p>
+      </div>
+      <div class="wcard reveal" style="--i:1;background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);">
+        <span class="wcard-label" style="color:var(--amber-light);">Colaboración</span>
+        <h3 style="color:#fff;">Plataforma compartida</h3>
+        <p style="color:rgba(255,255,255,0.72);">Los aliados no compiten entre sí: cada uno ocupa un espacio complementario dentro del ecosistema.</p>
+      </div>
+      <div class="wcard reveal" style="--i:2;background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.12);">
+        <span class="wcard-label" style="color:var(--amber-light);">Medición</span>
+        <h3 style="color:#fff;">Más niños, más impacto</h3>
+        <p style="color:rgba(255,255,255,0.72);">Cada programa social se mide: niños atendidos, canchas mejoradas, familias impactadas.</p>
+      </div>
+    </div>
+    <div class="callout-bar reveal" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
+      <span class="callout-label">Principio de la alianza</span>
+      <span class="callout-text">Crecer juntos es crecer mejor. Cada marca suma al ecosistema y el ecosistema potencia a cada marca.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ALIADOS ACTUALES (Slide 16) -->
+<section id="aliados" class="mist section-pad">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Aliados actuales</div>
+      <h2>Quienes ya creen en el modelo.</h2>
+      <p>Marcas que se sumaron al proyecto y hoy forman parte activa de la comunidad.</p>
+    </div>
+    <div class="wcard3 reveal-stagger">
+      <div class="wcard reveal" style="--i:0">
+        <span class="wcard-label">Retail</span>
+        <h3>Nevada Outlet</h3>
+        <p>Presencia de marca en el estadio, activaciones en punto de venta y colaboraciones de producto con el club.</p>
+        <span class="wcard-since">Desde 2025</span>
+      </div>
+      <div class="wcard reveal" style="--i:1">
+        <span class="wcard-label">Gastronomía</span>
+        <h3>Pío Pío</h3>
+        <p>Socio gastronómico del matchday y proveedor oficial del Fan Fest. Renovado por resultados.</p>
+        <span class="wcard-since">Desde 2025 · Renovado 2026</span>
+      </div>
+      <div class="wcard reveal" style="--i:2">
+        <span class="wcard-label">Servicios</span>
+        <h3>Doyan El Maestro</h3>
+        <p>Aliado comunitario presente en torneos barriales y activaciones de fútbol base.</p>
+        <span class="wcard-since">Desde 2026</span>
+      </div>
+    </div>
+    <div class="callout-bar reveal">
+      <span class="callout-label">Mensaje para Balboa</span>
+      <span class="callout-text">Estos aliados ya validaron el modelo. Balboa llega en el momento perfecto para escalar la plataforma.</span>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORIA COMERCIAL (Slide 17) -->
+<section id="historia" class="dark section-pad">
+  <div class="wrap">
+    <div class="head reveal">
+      <div class="eyebrow">Historia comercial</div>
+      <h2>Una cultura de alianzas.</h2>
+      <p>Tres décadas de relaciones comerciales que demuestran la sostenibilidad del modelo.</p>
+    </div>
+    <div class="htimeline reveal">
+      <div class="hentry">
+        <div class="hdot"><span>●</span></div>
+        <div class="hyear">1994</div>
+        <div class="htext"><b>Fundación y primeros sponsors.</b> El club nace con apoyo de comerciantes locales que aún hoy forman parte de la familia.</div>
+      </div>
+      <div class="hentry">
+        <div class="hdot"><span>●</span></div>
+        <div class="hyear">2013 — 2016</div>
+        <div class="htext"><b>Expansión regional.</b> Participaciones en CONCACAF atraen marcas nacionales y visibilidad internacional.</div>
+      </div>
+      <div class="hentry">
+        <div class="hdot"><span>●</span></div>
+        <div class="hyear">2019 — 2020</div>
+        <div class="htext"><b>Profesionalización.</b> Se estructura el área comercial: métricas de exposición, paquetes de patrocinio y reportes de ROI.</div>
+      </div>
+      <div class="hentry">
+        <div class="hdot"><span>●</span></div>
+        <div class="hyear">2022 — 2023</div>
+        <div class="htext"><b>Modelo 365.</b> El patrocinio deja de ser solo matchday — se extiende a contenido, comunidad y turismo todo el año.</div>
+      </div>
+      <div class="hentry">
+        <div class="hdot"><span>●</span></div>
+        <div class="hyear">2025 — 2026</div>
+        <div class="htext"><b>Era Cervecería Nacional.</b> Malta Vigor y Balboa se integran al ecosistema. Destination Games, Fan Fest y programas sociales en marcha.</div>
+      </div>
+    </div>
+    <div class="callout-bar reveal" style="margin-top:48px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);">
+      <span class="callout-label">Una cultura de alianzas</span>
+      <span class="callout-text">Cada socio que entra, se queda. Porque el modelo funciona, los resultados se miden y la comunidad responde.</span>
     </div>
   </div>
 </section>
